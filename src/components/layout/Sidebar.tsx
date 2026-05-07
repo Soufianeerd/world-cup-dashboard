@@ -1,7 +1,7 @@
 "use client";
 
 import { Trophy, Users, History, LayoutDashboard, HelpCircle, ArrowRightLeft } from "lucide-react";
-import Link from "next/link";
+
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
@@ -32,10 +32,16 @@ export function Sidebar() {
       <nav className="flex-1 px-4 space-y-2 mt-4">
         {navigation.map((item) => {
           const isActive = pathname === item.href;
+          
+          // Compute relative paths for static export compatibility (file:///)
+          const depth = pathname === '/' ? 0 : pathname.split('/').filter(Boolean).length;
+          const prefix = depth === 0 ? './' : '../'.repeat(depth);
+          const relativeHref = item.href === '/' ? `${prefix}index.html` : `${prefix}${item.href.substring(1)}/index.html`;
+
           return (
-            <Link
+            <a
               key={item.name}
-              href={item.href}
+              href={relativeHref}
               className={cn(
                 "group flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300",
                 isActive 
@@ -45,7 +51,7 @@ export function Sidebar() {
             >
               <item.icon className={cn("w-5 h-5", isActive ? "text-white" : "text-slate-400 group-hover:text-blue-600")} />
               {item.name}
-            </Link>
+            </a>
           );
         })}
       </nav>

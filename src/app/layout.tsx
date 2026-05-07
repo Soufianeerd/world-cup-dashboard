@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
 
 export const metadata: Metadata = {
   title: "FIFA World Cup Analytics | Premium Dashboard",
@@ -26,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="dark">
-      <body className={`${inter.variable} ${outfit.variable} font-sans min-h-screen flex bg-background`}>
+      <body className={`font-sans min-h-screen flex bg-background`} style={{ fontFamily: '"Calibri", "Candara", "Segoe UI", "Optima", sans-serif' }}>
         <Sidebar />
         <div className="flex-1 flex flex-col">
           <Header />
